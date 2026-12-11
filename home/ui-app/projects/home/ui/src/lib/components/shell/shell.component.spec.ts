@@ -1,5 +1,7 @@
 import { Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Location } from '@angular/common';
+import { provideLocationMocks } from '@angular/common/testing';
 import { provideRouter, Router, Routes } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { provideHomeTheme, ThemeConfig } from '../../providers/provider';
@@ -22,6 +24,7 @@ class CompactAccount {
 
 const routes: Routes = [
   { path: 'list', component: Page },
+  { path: 'detail', component: Page },
   { path: 'editor', component: Page, data: { shellLayout: 'fill', shellCollapsed: true } },
 ];
 
@@ -43,6 +46,7 @@ describe('ShellComponent', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter(routes),
+        provideLocationMocks(),
         provideHomeTheme({
           appName: 'Filet Crochet',
           routes: [{ name: 'Patterns', url: '/list' }],
@@ -159,5 +163,67 @@ describe('ShellComponent', () => {
     expect(el.querySelector('#desktop-sidenav')!.className).toContain('w-64');
     expect(el.querySelector('main')!.parentElement!.className).toContain('lg:pl-64');
     expect(button('Collapse sidebar')!.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  describe('scrolling', () => {
+    // jsdom doesn't lay out, so scrollTop is a plain value here.
+    function scrollable(): { top: number } {
+      const state = { top: 0 };
+      Object.defineProperty(main(), 'scrollTop', {
+        get: () => state.top,
+        set: (v: number) => (state.top = v),
+        configurable: true,
+      });
+      return state;
+    }
+
+    /** Back and Forward navigate asynchronously. */
+    async function arrived(url: string) {
+      const router = TestBed.inject(Router);
+      for (let i = 0; i < 50 && router.url !== url; i++) await new Promise((r) => setTimeout(r));
+      expect(router.url).toBe(url);
+      fixture.detectChanges();
+      await fixture.whenStable();
+    }
+
+    async function go(url: string) {
+      await TestBed.inject(Router).navigateByUrl(url);
+      await fixture.whenStable();
+    }
+
+    it('starts a new page at the top', async () => {
+      await render('/list');
+      const scroll = scrollable();
+      scroll.top = 600;
+      await go('/detail');
+      expect(scroll.top).toBe(0);
+    });
+
+    it('stays put when only the query or fragment changes', async () => {
+      await render('/list');
+      const scroll = scrollable();
+      scroll.top = 600;
+      await go('/list?sort=name');
+      await go('/list?sort=name#notes');
+      expect(scroll.top).toBe(600);
+    });
+
+    it('returns to where you were on Back', async () => {
+      await render('/list');
+      // An app does this as it starts; TestBed doesn't.
+      TestBed.inject(Router).setUpLocationChangeListener();
+      const scroll = scrollable();
+      scroll.top = 600;
+      await go('/detail');
+      scroll.top = 50;
+
+      TestBed.inject(Location).back();
+      await arrived('/list');
+      expect(scroll.top).toBe(600);
+
+      TestBed.inject(Location).forward();
+      await arrived('/detail');
+      expect(scroll.top).toBe(50);
+    });
   });
 });
