@@ -336,6 +336,16 @@ provideHomeTheme({
 Put Help with Settings at the end of `routes`, so it lands in the More menu rather than taking a tab.
 `provideHomeTheme` registers its icon, `heroQuestionMarkCircleSolid`.
 
+#### Send feedback
+
+The Help page ends with a **Send feedback** form (`FeedbackFormComponent`): a problem, an idea or a
+question, and a message. It posts `{ app, kind, message, page }` to
+`/household-api/api/v1/feedback`, which saves it, files a GitHub issue and notifies whoever looks
+after the apps (see household-api's README). `app` is the first segment of the base href (`/` is
+`home`), and `page` is the route someone was on before opening Help, which `FeedbackPageTracker`
+records. The app needs `provideHttpClient()`, which every Home app has.
+`provideHomeTheme({ feedback: false })` hides the form.
+
 ### `MobileBottomNavComponent` — `<app-mobile-bottom-nav>`
 
 Fixed bottom tab bar driven by `NavigationService`. Already included in the

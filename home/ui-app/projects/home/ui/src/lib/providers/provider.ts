@@ -38,6 +38,7 @@ import { SeasonalThemeService } from '../seasonal/seasonal-theme.service';
 import { StaleBuildRecovery } from '../services/stale-build-recovery.service';
 import { NavExpandType } from '../models/bottom-nav';
 import { HelpContent } from '../models/help.model';
+import { FeedbackPageTracker } from '../services/feedback-page-tracker.service';
 
 export interface ThemeConfig {
   appName: string;
@@ -60,6 +61,11 @@ export interface ThemeConfig {
   seasonal?: boolean;
   /** What the Help page (HELP_ROUTE) says about this app. */
   help?: HelpContent;
+  /**
+   * Show the Send feedback form on the Help page. It posts to household-api, which files an issue
+   * for whoever looks after the apps. Default true.
+   */
+  feedback?: boolean;
 }
 
 export const HOME_THEME_TOKEN = new InjectionToken<ThemeConfig>('app.config');
@@ -75,6 +81,8 @@ export function provideHomeTheme(config: ThemeConfig) {
       navService.setNavExpandType(config.navExpandType ?? 'bottom-drawer');
       // A tab left open across a deploy reloads instead of silently ignoring navigation.
       inject(StaleBuildRecovery).start();
+      // So feedback sent from Help says which page it was about.
+      if (config.feedback ?? true) inject(FeedbackPageTracker).start();
     }),
     provideIcons({
       heroSunSolid,

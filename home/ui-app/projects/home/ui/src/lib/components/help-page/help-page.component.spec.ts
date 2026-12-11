@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideHomeTheme } from '../../providers/provider';
@@ -11,6 +12,7 @@ async function render(help?: Parameters<typeof provideHomeTheme>[0]['help']) {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([{ path: '**', component: Blank }]),
+      provideHttpClient(),
       provideHomeTheme({ appName: 'Recipe book', routes: [], help }),
     ],
   });

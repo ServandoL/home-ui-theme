@@ -2,13 +2,14 @@ import { Component, inject } from '@angular/core';
 import { Route, RouterLink } from '@angular/router';
 import { NavigationRoutes } from '../../models/routes.model';
 import { HOME_THEME_TOKEN } from '../../providers/provider';
+import { FeedbackFormComponent } from '../feedback-form/feedback-form.component';
 
 /**
  * How to use the app, from the `help` passed to provideHomeTheme, and how it fits with the other
- * home apps. Without `help` it says the app has no help yet.
+ * home apps, with a form for sending feedback. Without `help` it says the app has no help yet.
  */
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, FeedbackFormComponent],
   selector: 'app-help-page',
   template: `
     <div class="px-4 py-6 max-w-3xl mx-auto flex flex-col gap-6">
@@ -52,6 +53,10 @@ import { HOME_THEME_TOKEN } from '../../providers/provider';
         </section>
       }
 
+      @if (feedback) {
+        <app-feedback-form />
+      }
+
       <section class="flex flex-col gap-2" aria-labelledby="help-about">
         <h2 id="help-about" class="text-lg font-semibold app-text">About</h2>
         <p class="text-sm app-text-muted">
@@ -68,6 +73,7 @@ export class HelpPageComponent {
   private config = inject(HOME_THEME_TOKEN);
   protected readonly appName = this.config.appName;
   protected readonly help = this.config.help;
+  protected readonly feedback = this.config.feedback ?? true;
 }
 
 /** Add to the app's routes, under the shell, to serve HelpPageComponent at /help. */
