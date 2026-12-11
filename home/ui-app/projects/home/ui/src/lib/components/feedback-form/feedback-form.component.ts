@@ -45,10 +45,7 @@ export function appIdFromBase(baseUri: string): string {
             <legend class="text-sm font-medium app-text mb-1">What is it?</legend>
             <div class="flex flex-wrap gap-2">
               @for (option of kinds; track option.value) {
-                <label
-                  class="app-theme-option rounded-xl border px-3 py-2 min-h-[44px] flex items-center gap-2 text-sm cursor-pointer"
-                  [class.app-theme-option-active]="kind() === option.value"
-                >
+                <label class="app-choice rounded-xl border px-4 py-2 min-h-[44px] flex items-center text-sm font-medium cursor-pointer">
                   <input
                     type="radio"
                     name="feedback-kind"

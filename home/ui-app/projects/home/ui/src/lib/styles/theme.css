@@ -407,6 +407,40 @@ button {
   box-shadow: 0 10px 24px -18px color-mix(in srgb, var(--theme-accent) 70%, transparent);
 }
 
+/* A choice chip around a radio or checkbox: the input is hidden but still focusable, and the
+ * chip shows its state. The checked rule outranks :hover, so a tapped chip on a touch screen
+ * (which keeps :hover) still looks selected. */
+.app-choice {
+  position: relative;
+  background-color: var(--theme-input-bg);
+  border-color: var(--theme-border);
+  color: var(--theme-text-muted);
+}
+
+.app-choice:hover {
+  background-color: var(--theme-surface-strong);
+}
+
+.app-choice:has(input:checked),
+.app-choice:has(input:checked):hover {
+  background-color: var(--theme-accent);
+  border-color: var(--theme-accent);
+  color: var(--theme-on-accent);
+}
+
+.app-choice:has(input:focus-visible) {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
+}
+
+.app-choice input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
 .app-toast-dismiss:hover {
   background-color: color-mix(in srgb, white 16%, transparent);
 }
@@ -466,7 +500,8 @@ html[data-theme='party'] .app-card {
 
 html[data-theme='party'] .app-button-primary,
 html[data-theme='party'] .app-highlight,
-html[data-theme='party'] .app-theme-option-active {
+html[data-theme='party'] .app-theme-option-active,
+html[data-theme='party'] .app-choice:has(input:checked) {
   background-image: var(--party-gradient);
   background-size: 300% 100%;
   animation: party-shimmer 4s linear infinite;
@@ -507,7 +542,8 @@ html[data-theme='party'] .app-text-accent {
   html[data-theme='party'] .app-shell-bg::before,
   html[data-theme='party'] .app-button-primary,
   html[data-theme='party'] .app-highlight,
-  html[data-theme='party'] .app-theme-option-active {
+  html[data-theme='party'] .app-theme-option-active,
+  html[data-theme='party'] .app-choice:has(input:checked) {
     animation: none;
   }
 }
