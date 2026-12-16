@@ -22,7 +22,7 @@ All five use the shell, the theme and the household gate; all but home-server-ui
 | `home-budget` | pnpm |
 | `personal-recipe/personal-recipe` | pnpm |
 | `pet-qol` | pnpm |
-| `filet-crochet-grid` | npm |
+| `filet-crochet-grid` | pnpm |
 
 ## Releasing a change
 

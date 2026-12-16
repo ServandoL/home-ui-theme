@@ -570,6 +570,31 @@ This works with nginx answering a missing chunk with a `404` rather than `index.
 (`home-server/home/nginx/default.conf`), and `index.html` sent as `no-cache` so the reload gets the
 current one.
 
+### `keepScreenAwake()`
+
+Keeps the screen on while a component is open, for pages read at arm's length (the recipe book's
+cook mode, the filet crochet app's row counter). Call it in an injection context:
+
+```ts
+@Component({ /* … */ })
+export class CounterPage {
+  readonly awake = keepScreenAwake();
+}
+```
+
+```html
+@if (awake()) {
+  <p class="app-text-subtle text-xs">Screen stays on</p>
+}
+```
+
+It asks for the [Screen Wake Lock](https://developer.mozilla.org/docs/Web/API/Screen_Wake_Lock_API)
+at once, asks again whenever the page is shown after being hidden (the browser drops the lock
+then), and releases it when the component is destroyed: the app adds no lifecycle code. The
+signal is `null` until the browser answers, `true` while the screen is held on, and `false` where
+the browser has no wake lock or refuses it, when the screen times out as usual. Show a "screen
+stays on" note only on `true`.
+
 ### `SeasonIconService`
 
 | Member | Description |

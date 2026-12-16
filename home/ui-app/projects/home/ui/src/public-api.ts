@@ -37,3 +37,4 @@ export * from './lib/seasonal/seasonal-background.component';
 export * from './lib/seasonal/seasonal-settings.component';
 export * from './lib/services/shell-layout.service';
 export * from './lib/services/stale-build-recovery.service';
+export * from './lib/services/screen-wake-lock';
