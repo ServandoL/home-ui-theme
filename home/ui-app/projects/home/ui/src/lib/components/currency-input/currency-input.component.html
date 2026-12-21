@@ -19,10 +19,11 @@
     <input
       [id]="inputId()"
       [formControl]="control()"
-      type="number"
+      type="text"
       inputmode="decimal"
+      autocomplete="off"
+      appMoneyInput
       [min]="min()"
-      [step]="step()"
       [placeholder]="placeholder()"
       [attr.aria-required]="required() || null"
       [attr.aria-invalid]="invalid()"

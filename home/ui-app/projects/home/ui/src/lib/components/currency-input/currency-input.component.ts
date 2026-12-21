@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { MoneyInputDirective } from './money-input.directive';
 
 let nextId = 0;
 
@@ -8,7 +9,7 @@ type NumericControl = FormControl<number | null> | FormControl<number>;
 @Component({
   selector: 'app-currency-input',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MoneyInputDirective],
   templateUrl: 'currency-input.component.html',
 })
 export class CurrencyInputComponent {
@@ -18,6 +19,7 @@ export class CurrencyInputComponent {
   readonly optionalLabel = input('');
   readonly placeholder = input('0.00');
   readonly min = input('0.01');
+  /** @deprecated Ignored since 3.8.0: amounts are rounded to cents. */
   readonly step = input('0.01');
   readonly containerClass = input('');
   readonly inputClass = input('');

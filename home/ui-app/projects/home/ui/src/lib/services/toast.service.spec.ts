@@ -83,3 +83,59 @@ describe('ToastService', () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 });
+
+describe('ToastService actions', () => {
+  let service: ToastService;
+  let announce: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    announce = vi.fn().mockResolvedValue(undefined);
+    TestBed.configureTestingModule({
+      providers: [{ provide: LiveAnnouncer, useValue: { announce } }],
+    });
+    service = TestBed.inject(ToastService);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    TestBed.resetTestingModule();
+  });
+
+  it('announces that the action is available', () => {
+    service.success('Removed Poster', { action: { label: 'Undo', run: () => {} } });
+
+    expect(announce).toHaveBeenCalledWith('Removed Poster. Undo available.', 'polite');
+  });
+
+  it('keeps a toast with an action for 8 s', () => {
+    service.success('Removed Poster', { action: { label: 'Undo', run: () => {} } });
+
+    vi.advanceTimersByTime(3500);
+    expect(service.toasts()).toHaveLength(1);
+    vi.advanceTimersByTime(4499);
+    expect(service.toasts()).toHaveLength(1);
+    vi.advanceTimersByTime(1);
+    expect(service.toasts()).toHaveLength(0);
+  });
+
+  it('runs the action once and removes the toast', () => {
+    const run = vi.fn();
+    service.success('Removed Poster', { action: { label: 'Undo', run } });
+    const { id } = service.toasts()[0];
+
+    service.runAction(id);
+    service.runAction(id);
+
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(service.toasts()).toEqual([]);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('takes a custom duration', () => {
+    service.error('Offline', { duration: 1000 });
+
+    vi.advanceTimersByTime(1000);
+    expect(service.toasts()).toEqual([]);
+  });
+});

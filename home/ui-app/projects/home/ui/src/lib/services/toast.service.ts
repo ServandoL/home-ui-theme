@@ -1,13 +1,27 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { inject, Injectable, signal } from '@angular/core';
 
+export interface ToastAction {
+  label: string;
+  run: () => void;
+}
+
+export interface ToastOptions {
+  /** A button on the toast, e.g. Undo. Never make it the only way to recover. */
+  action?: ToastAction;
+  /** Milliseconds before the toast dismisses itself. */
+  duration?: number;
+}
+
 export interface Toast {
   id: number;
   message: string;
   type: 'success' | 'error';
+  action?: ToastAction;
 }
 
 const DURATIONS: Record<Toast['type'], number> = { success: 3500, error: 7000 };
+const ACTION_DURATION = 8000;
 
 interface Timer {
   handle: ReturnType<typeof setTimeout> | null;
@@ -23,12 +37,20 @@ export class ToastService {
   private nextId = 0;
   readonly toasts = this._toasts.asReadonly();
 
-  success(message: string): void {
-    this.show(message, 'success');
+  success(message: string, options?: ToastOptions): void {
+    this.show(message, 'success', options);
   }
 
-  error(message: string): void {
-    this.show(message, 'error');
+  error(message: string, options?: ToastOptions): void {
+    this.show(message, 'error', options);
+  }
+
+  /** Runs a toast's action once and dismisses the toast. */
+  runAction(id: number): void {
+    const toast = this._toasts().find((t) => t.id === id);
+    if (!toast?.action) return;
+    this.dismiss(id);
+    toast.action.run();
   }
 
   dismiss(id: number): void {
@@ -54,13 +76,16 @@ export class ToastService {
     this.start(id, timer);
   }
 
-  private show(message: string, type: Toast['type']): void {
+  private show(message: string, type: Toast['type'], options: ToastOptions = {}): void {
+    const { action, duration } = options;
     const id = this.nextId++;
-    this._toasts.update((t) => [...t, { id, message, type }]);
+    this._toasts.update((t) => [...t, { id, message, type, ...(action && { action }) }]);
     // The container has no live region: announcing here works even though the toast element
     // is inserted at the same moment, and keeps the visual stack as it is.
-    void this.announcer.announce(message, type === 'error' ? 'assertive' : 'polite');
-    const timer: Timer = { handle: null, remaining: DURATIONS[type], startedAt: 0 };
+    const announcement = action ? `${message}. ${action.label} available.` : message;
+    void this.announcer.announce(announcement, type === 'error' ? 'assertive' : 'polite');
+    const remaining = duration ?? (action ? ACTION_DURATION : DURATIONS[type]);
+    const timer: Timer = { handle: null, remaining, startedAt: 0 };
     this.timers.set(id, timer);
     this.start(id, timer);
   }

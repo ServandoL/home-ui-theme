@@ -68,3 +68,19 @@ describe('CurrencyInputComponent', () => {
     expect(amountInput.hasAttribute('aria-describedby')).toBe(false);
   });
 });
+
+describe('CurrencyInputComponent as a text field', () => {
+  it('is a decimal text input that keeps the default min', () => {
+    const { fixture, amountInput } = setup();
+    const amount = fixture.componentInstance.amount;
+
+    expect(amountInput.type).toBe('text');
+    expect(amountInput.inputMode).toBe('decimal');
+    expect(amountInput.hasAttribute('step')).toBe(false);
+
+    amountInput.value = '$0';
+    amountInput.dispatchEvent(new Event('input'));
+    expect(amount.value).toBe(0);
+    expect(amount.errors).toEqual({ min: { min: 0.01, actual: 0 } });
+  });
+});

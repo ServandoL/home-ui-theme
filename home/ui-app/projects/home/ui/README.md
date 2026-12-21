@@ -449,6 +449,16 @@ Centered icon + message for empty lists.
 <app-empty-state icon="heroInboxSolid" title="No expenses yet" subtitle="Add one to get started." />
 ```
 
+#### `MoneyInputDirective` — `input[appMoneyInput]`
+
+The parsing behind `<app-currency-input>`, for an amount field with its own
+markup. It's the control's value accessor and validator, with an optional
+`min` input.
+
+```html
+<input type="text" inputmode="decimal" appMoneyInput [formControl]="amount" min="0" />
+```
+
 ### `LoadingIndicatorComponent` — `<app-loading>`
 
 A themed spinner inside `role="status"`, with a visually hidden label that
@@ -468,8 +478,18 @@ screen readers announce. Use it instead of copying spinner markup.
 
 ### `CurrencyInputComponent` — `<app-currency-input>`
 
-Numeric input with a `$` prefix, label, and validation message, bound to a
+Money input with a `$` prefix, label, and validation message, bound to a
 reactive `FormControl<number | null>`.
+
+Since 3.8.0 it's a text field with `inputmode="decimal"` (the decimal keypad on
+phones) rather than `type="number"`, so scrolling over it doesn't change the
+value and `e` isn't accepted. Typing `$1,200.5` gives the control `1200.5`:
+`$`, commas and spaces are ignored and amounts are rounded to cents. On blur
+the text shows two decimals (`12.5` → `12.50`). Empty text is `null`.
+
+Errors on the control: `{ currencyFormat: true }` when the text isn't an
+amount, and `{ min: { min, actual } }` below `min`. That's the same `min` error
+a number input gave, so existing validation messages keep working.
 
 | Input | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
@@ -478,8 +498,8 @@ reactive `FormControl<number | null>`.
 | `required` | `boolean` | `false` | Shows a `*` after the label (does not add a validator). |
 | `optionalLabel` | `string` | `''` | Muted suffix after the label, e.g. `'(optional)'`. |
 | `placeholder` | `string` | `'0.00'` | |
-| `min` | `string` | `'0.01'` | |
-| `step` | `string` | `'0.01'` | |
+| `min` | `string` | `'0.01'` | Smallest valid amount (`min` error below it). |
+| `step` | `string` | `'0.01'` | **Deprecated, ignored** since 3.8.0. |
 | `containerClass` | `string` | `''` | Extra classes on the wrapper. |
 | `inputClass` | `string` | `''` | Extra classes on the `<input>`. |
 | `errorText` | `string` | `''` | Shown when the control is invalid and touched. |
@@ -555,6 +575,22 @@ on hover and focus).
 
 Each toast is announced through the CDK `LiveAnnouncer`: successes politely,
 errors assertively. Don't add `aria-live` around toasts, or they are read twice.
+
+Both methods take options: an `action` button and a `duration` in ms.
+
+```ts
+toast.success('Removed Poster', {
+  action: { label: 'Undo', run: () => this.restore(purchase) },
+});
+```
+
+A toast with an action stays 8 s (unless `duration` says otherwise), is
+announced as "Removed Poster. Undo available.", and clicking the action runs it
+once and dismisses the toast. `runAction(id)` does the same from code.
+
+An Undo toast is a convenience, never the only way to recover: it sits at the
+top of the screen and goes away, so keyboard and screen-reader users may not
+reach it in time.
 
 ### `NavigationService`
 

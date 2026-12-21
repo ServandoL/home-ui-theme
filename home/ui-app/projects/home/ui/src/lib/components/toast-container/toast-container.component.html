@@ -38,6 +38,15 @@
         </svg>
       }
       <span class="flex-1">{{ toast.message }}</span>
+      @if (toast.action; as action) {
+        <button
+          type="button"
+          (click)="toastService.runAction(toast.id)"
+          class="shrink-0 font-semibold underline underline-offset-2 min-h-11 px-2 -my-2"
+        >
+          {{ action.label }}
+        </button>
+      }
       <!-- A 44 px target around the 28 px circle that shows on hover. -->
       <button
         type="button"
