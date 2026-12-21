@@ -82,7 +82,7 @@ export class SeasonalLookPickerComponent {
   }
 
   protected optionClass(choice: SeasonalChoice): string {
-    const base = 'flex min-h-[44px] flex-col items-start gap-0.5 rounded-xl border px-3 py-2 text-left text-sm transition-colors';
+    const base = 'flex min-h-11 flex-col items-start gap-0.5 rounded-xl border px-3 py-2 text-left text-sm transition-colors';
     return this.choice() === choice ? `${base} app-highlight-soft app-text border-[var(--theme-accent)]` : `${base} app-surface app-border app-row-hover app-text`;
   }
 }

@@ -45,7 +45,7 @@ export function appIdFromBase(baseUri: string): string {
             <legend class="text-sm font-medium app-text mb-1">What is it?</legend>
             <div class="flex flex-wrap gap-2">
               @for (option of kinds; track option.value) {
-                <label class="app-choice rounded-xl border px-4 py-2 min-h-[44px] flex items-center text-sm font-medium cursor-pointer">
+                <label class="app-choice rounded-xl border px-4 py-2 min-h-11 flex items-center text-sm font-medium cursor-pointer">
                   <input
                     type="radio"
                     name="feedback-kind"
@@ -78,7 +78,7 @@ export function appIdFromBase(baseUri: string): string {
           }
           <button
             type="submit"
-            class="app-button-primary rounded-xl px-4 py-2.5 min-h-[44px] font-medium self-start disabled:opacity-60"
+            class="app-button-primary rounded-xl px-4 py-2.5 min-h-11 font-medium self-start disabled:opacity-60"
             [disabled]="sending()"
           >
             {{ sending() ? 'Sending…' : 'Send' }}

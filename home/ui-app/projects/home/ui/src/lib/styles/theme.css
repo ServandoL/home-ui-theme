@@ -26,6 +26,8 @@
   --theme-success: #047857;
   --theme-success-soft: #d1fae5;
   --theme-input-bg: #ffffff;
+  /* Form-field outlines: 3:1 against the input and the surfaces it sits on (WCAG 1.4.11). */
+  --theme-input-border: #7c8aa0;
   --theme-overlay: rgba(15, 23, 42, 0.56);
   --theme-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23475569' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
   /* Text on solid danger and success fills (danger buttons, toasts). */
@@ -64,6 +66,7 @@ html[data-theme='dark'] {
   --theme-success: #34d399;
   --theme-success-soft: #0d3226;
   --theme-input-bg: #0b1220;
+  --theme-input-border: #64748b;
   --theme-overlay: rgba(2, 6, 23, 0.74);
   --theme-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23cbd5e1' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
   /* The fills are light here, so their text is dark; hovers lighten instead of darken. */
@@ -303,7 +306,7 @@ button {
 .app-input,
 .app-select {
   background-color: var(--theme-input-bg);
-  border-color: var(--theme-border);
+  border-color: var(--theme-input-border);
   color: var(--theme-text);
 }
 
@@ -388,6 +391,14 @@ button {
   border-top-color: transparent;
 }
 
+/* Slowed rather than stopped: a spinner that doesn't move looks frozen. The extra class beats
+   Tailwind's animate-spin utility in both v3 and v4. */
+@media (prefers-reduced-motion: reduce) {
+  .app-spinner.animate-spin {
+    animation-duration: 3s;
+  }
+}
+
 .app-theme-group {
   background-color: var(--theme-surface-muted);
   border: 1px solid var(--theme-border-subtle);
@@ -441,7 +452,8 @@ button {
   cursor: pointer;
 }
 
-.app-toast-dismiss:hover {
+.app-toast-dismiss:hover,
+:hover > .app-toast-dismiss {
   background-color: color-mix(in srgb, white 16%, transparent);
 }
 
@@ -460,6 +472,7 @@ html[data-theme='party'] {
   --theme-surface-strong: color-mix(in srgb, var(--theme-accent) 16%, #28283a);
   --theme-border: color-mix(in srgb, var(--theme-accent) 45%, #3b3b59);
   --theme-border-subtle: color-mix(in srgb, var(--theme-info) 30%, #2a2a41);
+  --theme-input-border: color-mix(in srgb, var(--theme-accent) 55%, #8080a8);
 }
 
 html[data-theme='party'] .app-shell-bg {

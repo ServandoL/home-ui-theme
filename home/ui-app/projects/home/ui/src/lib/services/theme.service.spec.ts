@@ -115,6 +115,22 @@ describe('ThemeService', () => {
         const ratio = contrast(value(fg), value(bg));
         if (ratio < 4.5) failures.push(`hue ${hue}: ${fg} on ${bg} is ${ratio.toFixed(2)}`);
       }
+
+      // Non-text outlines need 3:1 (WCAG 1.4.11). These colors are color-mix() rules in the party
+      // block of theme.css; keep the mixes here in step with it.
+      const party: Record<string, string> = {
+        'input-border': mix(value('accent'), 0.55, '#8080a8'),
+        'input-bg': '#0f1020',
+        surface: mix(value('accent'), 0.09, '#13131d'),
+      };
+      const outlinePairs: [string, string][] = [
+        ['input-border', 'input-bg'],
+        ['input-border', 'surface'],
+      ];
+      for (const [fg, bg] of outlinePairs) {
+        const ratio = contrast(party[fg], party[bg]);
+        if (ratio < 3) failures.push(`hue ${hue}: ${fg} on ${bg} is ${ratio.toFixed(2)}`);
+      }
     }
 
     expect(failures).toEqual([]);
@@ -208,6 +224,18 @@ function contrast(first: string, second: string): number {
   };
   const [lighter, darker] = [luminance(first), luminance(second)].sort((a, b) => b - a);
   return (lighter + 0.05) / (darker + 0.05);
+}
+
+/** `color-mix(in srgb, first weight, second)`. */
+function mix(first: string, weight: number, second: string): string {
+  const channel = (hex: string, i: number) => Number.parseInt(hex.slice(i, i + 2), 16);
+  return (
+    '#' +
+    [1, 3, 5]
+      .map((i) => Math.round(channel(first, i) * weight + channel(second, i) * (1 - weight)))
+      .map((c) => c.toString(16).padStart(2, '0'))
+      .join('')
+  );
 }
 
 function cleanupThemeDom(): void {

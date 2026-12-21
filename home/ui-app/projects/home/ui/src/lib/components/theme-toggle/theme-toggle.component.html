@@ -5,7 +5,7 @@
       (click)="setMode(mode.value)"
       [class]="
         (themeService.isActive(mode.value) ? 'app-theme-option-active' : 'app-theme-option') +
-        ' inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold min-h-[44px]'
+        ' inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold min-h-11'
       "
       [attr.aria-pressed]="themeService.isActive(mode.value)"
       [attr.aria-label]="labels() ? null : 'Switch to ' + mode.label + ' mode'"

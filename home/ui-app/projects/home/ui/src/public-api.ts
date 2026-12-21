@@ -9,6 +9,7 @@ export * from './lib/components/toast-container/toast-container.component';
 export * from './lib/components/bottom-sheet/bottom-sheet.component';
 export * from './lib/components/confirm-delete-actions/confirm-delete-actions.component';
 export * from './lib/components/empty-state/empty-state.component';
+export * from './lib/components/loading-indicator/loading-indicator.component';
 export * from './lib/components/currency-input/currency-input.component';
 export * from './lib/components/mobile-record-card/mobile-record-card.component';
 export * from './lib/components/shell/shell.component';

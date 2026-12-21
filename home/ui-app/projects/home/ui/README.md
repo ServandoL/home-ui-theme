@@ -351,6 +351,10 @@ records. The app needs `provideHttpClient()`, which every Home app has.
 Fixed bottom tab bar driven by `NavigationService`. Already included in the
 shell; use it directly only if you build your own layout. No inputs.
 
+The bar is a `<nav aria-label="Main">`. The app-drawer "More/Close" button reports
+`aria-expanded` and, while the drawer is open, points at it with `aria-controls`;
+the sidenav "More" button has `aria-haspopup="dialog"`.
+
 ### `MobileSidenavContentComponent` — `<app-mobile-sidenav-content>`
 
 Right-hand overflow panel listing `additionalRoutes`. Attached automatically
@@ -361,6 +365,10 @@ need to render it yourself.
 
 Renders toasts from `ToastService` in the top-right corner. Already included
 in the shell. No inputs.
+
+A toast's timer pauses while the pointer or keyboard focus is on it. The
+dismiss button is a 44 px target named "Dismiss: <message>". The container has
+no live region: `ToastService` announces each toast itself.
 
 ### `BottomSheetComponent` — `<app-bottom-sheet>`
 
@@ -441,6 +449,23 @@ Centered icon + message for empty lists.
 <app-empty-state icon="heroInboxSolid" title="No expenses yet" subtitle="Add one to get started." />
 ```
 
+### `LoadingIndicatorComponent` — `<app-loading>`
+
+A themed spinner inside `role="status"`, with a visually hidden label that
+screen readers announce. Use it instead of copying spinner markup.
+
+| Input | Type | Default | Description |
+| ----- | ---- | ------- | ----------- |
+| `label` | `string` | `'Loading…'` | Announced text (not shown). |
+| `size` | `'sm' \| 'md'` | `'md'` | `sm` is 20 px with a 2 px ring; `md` is 32 px with 4 px. |
+| `padding` | `string` | `'py-16'` | Classes on the wrapper, for spacing. |
+
+```html
+@if (loading()) {
+  <app-loading label="Loading expenses…" />
+}
+```
+
 ### `CurrencyInputComponent` — `<app-currency-input>`
 
 Numeric input with a `$` prefix, label, and validation message, bound to a
@@ -458,6 +483,12 @@ reactive `FormControl<number | null>`.
 | `containerClass` | `string` | `''` | Extra classes on the wrapper. |
 | `inputClass` | `string` | `''` | Extra classes on the `<input>`. |
 | `errorText` | `string` | `''` | Shown when the control is invalid and touched. |
+| `inputId` | `string` | unique per instance | The `<input>`'s `id`. |
+
+The label is a `<label for>` tied to the input, so tapping it focuses the input
+and screen readers read it as the input's name. When the control is invalid and
+touched, the input gets `aria-invalid="true"` and `aria-describedby` pointing at
+`errorText`. `required` also sets `aria-required`.
 
 ```html
 <app-currency-input
@@ -517,8 +548,13 @@ toast.success('Saved!');
 toast.error('Something went wrong');
 ```
 
-Toasts auto-dismiss after 3.5s. `toasts` is a readonly signal; `dismiss(id)`
-removes one manually.
+Successes auto-dismiss after 3.5 s and errors after 7 s. `toasts` is a readonly
+signal; `dismiss(id)` removes one manually. `pause(id)` stops a toast's timer
+and `resume(id)` restarts it with the time it had left (the container does this
+on hover and focus).
+
+Each toast is announced through the CDK `LiveAnnouncer`: successes politely,
+errors assertively. Don't add `aria-live` around toasts, or they are read twice.
 
 ### `NavigationService`
 
@@ -828,7 +864,18 @@ Use the classes for color, and Tailwind for layout and spacing.
 `--theme-danger`, `--theme-danger-hover`, `--theme-danger-soft`,
 `--theme-on-danger`, `--theme-warning`, `--theme-warning-soft`, `--theme-info`,
 `--theme-info-soft`, `--theme-success`, `--theme-success-soft`,
-`--theme-on-success`, `--theme-input-bg`, `--theme-overlay`, `--theme-select-chevron`.
+`--theme-on-success`, `--theme-input-bg`, `--theme-input-border`, `--theme-overlay`,
+`--theme-select-chevron`.
+
+`--theme-input-border` is for form-field outlines only (`app-input`,
+`app-select`). It reaches 3:1 (WCAG 1.4.11) against the input and the surfaces
+around it; cards and dividers keep the softer `--theme-border`.
+
+| Theme | `--theme-input-border` | Contrast on input-bg / surface / bg / surface-muted |
+| ----- | ---------------------- | --------------------------------------------------- |
+| light | `#7c8aa0` | 3.50 / 3.50 / 3.23 / 3.13 |
+| dark | `#64748b` | 3.93 / 3.75 / 4.24 / 3.40 |
+| party | 55% accent mixed with `#8080a8` | ≥ 4.7 on input-bg and surface for every hue (checked by the hue sweep in `theme.service.spec.ts`) |
 
 Every text color reaches WCAG AA (4.5:1) on the backgrounds it's used with, in
 light, dark and every party palette: `--theme-on-*` on its fill, the soft tints
@@ -866,6 +913,10 @@ set padding, so leave room for the chevron yourself — `pr-9` fits it:
 
 The chevron is skipped for `<select multiple>` and list boxes (`size` > 1), and
 the native arrow returns in forced-colors (high-contrast) mode.
+
+With `prefers-reduced-motion: reduce`, `app-spinner animate-spin` turns once
+every 3 s instead of every 1 s. It slows rather than stops, because a still
+spinner looks frozen.
 
 ---
 

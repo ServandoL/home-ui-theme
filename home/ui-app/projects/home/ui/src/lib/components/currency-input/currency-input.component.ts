@@ -1,6 +1,8 @@
 import { Component, computed, input } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
+let nextId = 0;
+
 type NumericControl = FormControl<number | null> | FormControl<number>;
 
 @Component({
@@ -20,15 +22,25 @@ export class CurrencyInputComponent {
   readonly containerClass = input('');
   readonly inputClass = input('');
   readonly errorText = input('');
+  /** The `<input>`'s id; the label points at it. Unique by default. */
+  readonly inputId = input(`app-currency-input-${nextId++}`);
 
-  readonly invalid = computed(() => {
+  protected readonly errorId = computed(() => `${this.inputId()}-error`);
+
+  // FormControl reads its status and touched state untracked, so a computed() would never
+  // update. Plain methods run on every change detection instead.
+  invalid(): boolean {
     const control = this.control();
     return control.invalid && control.touched;
-  });
+  }
 
-  readonly inputClasses = computed(() => {
+  protected showError(): boolean {
+    return !!this.errorText() && this.invalid();
+  }
+
+  inputClasses(): string {
     const classes = [
-      'app-input w-full pl-8 pr-4 py-3 border rounded-xl text-base min-h-[44px]',
+      'app-input w-full pl-8 pr-4 py-3 border rounded-xl text-base min-h-11',
       this.inputClass(),
     ].filter(Boolean);
 
@@ -37,5 +49,5 @@ export class CurrencyInputComponent {
     }
 
     return classes.join(' ');
-  });
+  }
 }

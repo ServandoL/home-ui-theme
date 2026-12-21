@@ -5,7 +5,7 @@
 @if (layout.navCollapsed()) {
   <button
     type="button"
-    class="fixed bottom-3 right-3 z-40 lg:hidden flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full app-surface app-icon-button border app-border shadow-md"
+    class="fixed bottom-3 right-3 z-40 lg:hidden flex min-h-11 min-w-11 items-center justify-center rounded-full app-surface app-icon-button border app-border shadow-md"
     aria-controls="mobile-bottom-nav"
     aria-expanded="false"
     aria-label="Show navigation"
@@ -17,6 +17,7 @@
 
 <nav
   id="mobile-bottom-nav"
+  aria-label="Main"
   class="fixed bottom-0 left-0 right-0 lg:hidden app-surface border-t app-border z-40 safe-area-bottom py-2 transition-transform duration-200"
   [class.translate-y-full]="layout.navCollapsed()"
   [attr.inert]="layout.navCollapsed() ? '' : null"
@@ -62,6 +63,8 @@
     <!-- Fourth "More" button -->
     @if (navService.showSideMenu()) {
       <button
+        type="button"
+        aria-haspopup="dialog"
         (click)="openMoreMenu()"
         class="app-tab-link flex flex-col items-center justify-center flex-1 py-2 min-h-[56px] transition-colors gap-0.5"
       >
@@ -71,6 +74,9 @@
     }
     @if (navService.showAppDrawer()) {
       <button
+        type="button"
+        [attr.aria-expanded]="navService.isMenuOpen()"
+        [attr.aria-controls]="navService.isMenuOpen() ? 'more-panel' : null"
         (click)="navService.toggleMenu()"
         class="app-tab-link flex flex-col items-center justify-center flex-1 py-2 min-h-[56px] transition-colors gap-0.5"
       >
