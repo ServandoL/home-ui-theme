@@ -8,7 +8,6 @@ type NumericControl = FormControl<number | null> | FormControl<number>;
 
 @Component({
   selector: 'app-currency-input',
-  standalone: true,
   imports: [ReactiveFormsModule, MoneyInputDirective],
   templateUrl: 'currency-input.component.html',
 })

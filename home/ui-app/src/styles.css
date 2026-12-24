@@ -1,3 +1,5 @@
-/* You can add global styles to this file, and also import other style files */
-
+/* The demo reads the built library (pnpm build:lib or ng build @home/ui first). */
 @import 'tailwindcss';
+@import '../dist/home/ui/theme.css';
+
+@source '../dist/home/ui';

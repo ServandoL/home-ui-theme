@@ -1,6 +1,21 @@
 import { DOCUMENT } from '@angular/common';
-import { computed, DestroyRef, effect, inject, Injectable, InjectionToken, signal } from '@angular/core';
-import { isSeasonalChoice, lookOn, SEASONAL_LOOKS, SeasonalChoice, SeasonalLook, SeasonalLookInfo } from './seasonal-looks';
+import {
+  computed,
+  DestroyRef,
+  effect,
+  inject,
+  InjectionToken,
+  signal,
+  Service,
+} from '@angular/core';
+import {
+  isSeasonalChoice,
+  lookOn,
+  SEASONAL_LOOKS,
+  SeasonalChoice,
+  SeasonalLook,
+  SeasonalLookInfo,
+} from './seasonal-looks';
 
 /** The clock the seasonal look reads. Tests provide a fixed date. */
 export const SEASONAL_CLOCK = new InjectionToken<() => Date>('SEASONAL_CLOCK', {
@@ -18,7 +33,7 @@ const CHECK_EVERY_MS = 60_000;
  * season's otherwise), and anyone can turn it off or keep one look in Settings, on this device.
  * Sets `data-look` on `<html>`, which theme.css styles; nothing is set while it's off.
  */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class SeasonalThemeService {
   private readonly document = inject(DOCUMENT);
   private readonly clock = inject(SEASONAL_CLOCK);

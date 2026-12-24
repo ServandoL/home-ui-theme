@@ -3,7 +3,6 @@ import { ConfirmDeleteActionsComponent } from '../confirm-delete-actions/confirm
 
 @Component({
   selector: 'app-mobile-record-card',
-  standalone: true,
   imports: [ConfirmDeleteActionsComponent],
   templateUrl: 'mobile-record-card.component.html',
   host: { class: 'block mb-3 last:mb-0' },

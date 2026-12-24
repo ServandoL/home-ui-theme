@@ -5,7 +5,6 @@ import { formatAddress } from './models';
 /** Lists the person's households by name and address; choosing one enters it. */
 @Component({
   selector: 'app-household-picker',
-  standalone: true,
   templateUrl: './household-picker.component.html',
 })
 export class HouseholdPickerComponent {

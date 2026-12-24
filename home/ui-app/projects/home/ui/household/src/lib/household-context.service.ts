@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, inject, signal, Service } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { HOUSEHOLD_CONFIG } from './household.config';
 import { HouseholdSummary, Me } from './models';
@@ -18,7 +18,7 @@ export type HouseholdStatus = 'loading' | 'ready' | 'choose' | 'none' | 'error';
  * choice for this app (or the only household), and otherwise asks. The choice is saved per app,
  * so switching in Budget doesn't change Recipes.
  */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class HouseholdContext {
   private readonly http = inject(HttpClient);
   private readonly config = inject(HOUSEHOLD_CONFIG);
@@ -115,7 +115,8 @@ export class HouseholdContext {
       return;
     }
     const saved = this.read();
-    const pick = households.find((h) => h.id === saved) ?? (households.length === 1 ? households[0] : null);
+    const pick =
+      households.find((h) => h.id === saved) ?? (households.length === 1 ? households[0] : null);
     if (!pick) {
       this.remove();
       this._currentId.set(null);

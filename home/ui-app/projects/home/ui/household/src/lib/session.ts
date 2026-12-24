@@ -1,5 +1,5 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, signal, Service } from '@angular/core';
 import { catchError, throwError } from 'rxjs';
 
 /** `{ "error": { code, message } }`, the shape household-api and the app APIs share. */
@@ -8,7 +8,7 @@ export interface ApiErrorBody {
 }
 
 /** Tracks whether the Cloudflare Access session has likely expired. */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class SessionService {
   private readonly _expired = signal(false);
   readonly expired = this._expired.asReadonly();

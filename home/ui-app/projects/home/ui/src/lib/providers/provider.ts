@@ -1,23 +1,10 @@
-// Create a token for a complex type
 import { inject, InjectionToken, provideAppInitializer } from '@angular/core';
 import { NavigationService } from '../services/navigation.service';
 import { ThemeService } from '../services/theme.service';
-import { ToastService } from '../services/toast.service';
 import { NavigationRoutes } from '../models/routes.model';
 import { provideIcons } from '@ng-icons/core';
 import {
-  phosphorAcornDuotone,
-  phosphorBeachBallDuotone,
-  phosphorCloudSnowDuotone,
-  phosphorFlowerDuotone,
-  phosphorFlowerLotusDuotone,
-  phosphorFlowerTulipDuotone,
-  phosphorLeafDuotone,
-  phosphorPersonSimpleSnowboardDuotone,
   phosphorSidebarDuotone,
-  phosphorSnowflakeDuotone,
-  phosphorSunDuotone,
-  phosphorThermometerHotDuotone,
   phosphorTrayArrowDownDuotone,
   phosphorTrayArrowUpDuotone,
 } from '@ng-icons/phosphor-icons/duotone';
@@ -33,7 +20,6 @@ import {
   heroSparklesSolid,
   heroSunSolid,
 } from '@ng-icons/heroicons/solid';
-import { SeasonIconService } from '../services/season-icon.service';
 import { SeasonalThemeService } from '../seasonal/seasonal-theme.service';
 import { StaleBuildRecovery } from '../services/stale-build-recovery.service';
 import { NavExpandType } from '../models/bottom-nav';
@@ -95,17 +81,6 @@ export function provideHomeTheme(config: ThemeConfig) {
       heroChevronDownSolid,
       heroChevronDoubleLeftSolid,
       heroChevronDoubleRightSolid,
-      phosphorLeafDuotone,
-      phosphorAcornDuotone,
-      phosphorFlowerLotusDuotone,
-      phosphorFlowerTulipDuotone,
-      phosphorFlowerDuotone,
-      phosphorSunDuotone,
-      phosphorThermometerHotDuotone,
-      phosphorBeachBallDuotone,
-      phosphorSnowflakeDuotone,
-      phosphorCloudSnowDuotone,
-      phosphorPersonSimpleSnowboardDuotone,
       phosphorSidebarDuotone,
       phosphorTrayArrowUpDuotone,
       phosphorTrayArrowDownDuotone,
@@ -114,9 +89,5 @@ export function provideHomeTheme(config: ThemeConfig) {
       provide: HOME_THEME_TOKEN,
       useValue: config,
     },
-    SeasonIconService,
-    NavigationService,
-    ThemeService,
-    ToastService,
   ];
 }

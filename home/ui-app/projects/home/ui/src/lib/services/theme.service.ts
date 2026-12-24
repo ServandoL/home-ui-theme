@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Injectable, inject, signal } from '@angular/core';
+import { inject, signal, Service } from '@angular/core';
 
 export type ThemeMode = 'light' | 'dark' | 'party';
 
@@ -26,7 +26,7 @@ const MIN_CONTRAST = 4.5;
 const DARK_FOREGROUND = '#0f172a';
 const LIGHT_FOREGROUND = '#f8fafc';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
   private readonly partyPalette = signal<PartyPalette | null>(null);
@@ -83,7 +83,10 @@ export class ThemeService {
 
     if (persist) {
       writeStorage(THEME_MODE_STORAGE_KEY, mode);
-      writeStorage(PARTY_PALETTE_STORAGE_KEY, mode === 'party' && palette ? JSON.stringify(palette) : null);
+      writeStorage(
+        PARTY_PALETTE_STORAGE_KEY,
+        mode === 'party' && palette ? JSON.stringify(palette) : null,
+      );
     }
   }
 
@@ -310,7 +313,12 @@ function pickReadableForeground(hex: string): string {
 }
 
 /** The lowest lightness from `start` up whose color has MIN_CONTRAST against `background`. */
-function readableLightness(hue: number, saturation: number, start: number, background: string): number {
+function readableLightness(
+  hue: number,
+  saturation: number,
+  start: number,
+  background: string,
+): number {
   const { red, green, blue } = parseHex(background);
   const backgroundLuminance = relativeLuminance(red, green, blue);
 
@@ -324,7 +332,12 @@ function readableLightness(hue: number, saturation: number, start: number, backg
 }
 
 /** The highest lightness from `start` down whose tint lets `foreground` keep MIN_CONTRAST. */
-function readableTintLightness(hue: number, saturation: number, start: number, foreground: string): number {
+function readableTintLightness(
+  hue: number,
+  saturation: number,
+  start: number,
+  foreground: string,
+): number {
   const { red, green, blue } = parseHex(foreground);
   const foregroundLuminance = relativeLuminance(red, green, blue);
 

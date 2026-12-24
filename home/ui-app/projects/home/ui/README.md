@@ -8,6 +8,12 @@ shared UI components for the "home" family of apps.
 - Light / dark / "party" (random palette) theme modes
 - Mobile-first shell with a bottom tab bar that overflows into an app drawer or side nav
 
+**Upgrading to 4.0.0:** `SeasonBackgroundComponent` (`<app-season-background>`) and
+`SeasonIconService` are gone; use the [Seasonal look](#seasonal-look), which the shell draws on its
+own. `provideHomeTheme` no longer registers their seasonal phosphor icons: an app that shows one
+registers it with `provideIcons`. `NavigationService.navExpandtype` is now `navExpandType`. The
+`Season` type is still exported, from `seasonal-looks`.
+
 ---
 
 ## Contents
@@ -101,7 +107,7 @@ export const appConfig: ApplicationConfig = {
 
 > Icons referenced by your routes (and by `EmptyStateComponent`) must be
 > registered by **your app** with `provideIcons(...)`. The library only
-> registers the icons it uses internally (theme toggle, nav, season icons).
+> registers the icons it uses internally (theme toggle, nav).
 
 ### 2. Import the styles
 
@@ -519,30 +525,6 @@ touched, the input gets `aria-invalid="true"` and `aria-describedby` pointing at
 />
 ```
 
-### `SeasonBackgroundComponent` — `<app-season-background>`
-
-Superseded by `<app-seasonal-background>` (see [Seasonal look](#seasonal-look)); kept for now.
-
-Decorative layer of randomly placed, rotated, semi-transparent seasonal
-icons. Positions itself `absolute inset-0`, so place it inside a
-`relative` container.
-
-| Input | Type | Default |
-| ----- | ---- | ------- |
-| `season` | `Season` (`'fall' \| 'winter' \| 'spring' \| 'summer'`) (required) | — |
-| `count` | `number` | `10` |
-
-```ts
-readonly season = inject(SeasonIconService).getSeason();
-```
-
-```html
-<section class="relative">
-  <app-season-background [season]="season" [count]="12" />
-  …
-</section>
-```
-
 ---
 
 ## Services
@@ -601,7 +583,7 @@ Holds routes and menu state for the shell. See
 | ------ | ----------- |
 | `mainRoutes` / `additionalRoutes` | Computed: first 3 routes / the rest. |
 | `isMenuOpen` | Signal: overflow menu open state. |
-| `navExpandtype` | Signal: current `NavExpandType`. |
+| `navExpandType` | Signal: current `NavExpandType`. |
 | `showSideMenu` / `showAppDrawer` | Computed: which overflow style is active (and has routes). |
 | `openMenu()` / `closeMenu()` / `toggleMenu()` / `toggleSidenav()` | Control the overflow menu. |
 | `setRoutes(routes)` / `setNavExpandType(type)` | Reconfigure at runtime. |
@@ -666,14 +648,6 @@ then), and releases it when the component is destroyed: the app adds no lifecycl
 signal is `null` until the browser answers, `true` while the screen is held on, and `false` where
 the browser has no wake lock or refuses it, when the screen times out as usual. Show a "screen
 stays on" note only on `true`.
-
-### `SeasonIconService`
-
-| Member | Description |
-| ------ | ----------- |
-| `getSeason()` | Current `Season` based on the equinox/solstice dates (Mar 20, Jun 21, Sep 22, Dec 21). |
-| `getIcons(season)` | Icon names used for that season. |
-| `setIcons(record)` | Override the icon set. Icons you supply must be registered with `provideIcons`. |
 
 ### `BaseCrudService<T, TCreate, TUpdate>`
 
@@ -755,7 +729,7 @@ interface NavigationRoutes {
 
 type NavExpandType = 'sidenav' | 'bottom-drawer';
 type ThemeMode = 'light' | 'dark' | 'party';
-type Season = 'fall' | 'winter' | 'spring' | 'summer';
+type Season = 'fall' | 'winter' | 'spring' | 'summer'; // from seasonal-looks
 interface Toast { id: number; message: string; type: 'success' | 'error'; }
 
 const HOME_THEME_TOKEN: InjectionToken<ThemeConfig>; // inject to read the config
@@ -967,5 +941,5 @@ ng test @home/ui         # run library unit tests (Vitest)
 pnpm start               # serve the demo app
 ```
 
-The demo app resolves `@home/ui` through the `paths` mapping in the root
-`tsconfig.json`, which points at `dist/home/ui` — build the library first.
+The demo app imports `@home/ui` like a consumer: the `paths` mapping in the root
+`tsconfig.json` and `src/styles.css` both point at `dist/home/ui`, so build the library first.

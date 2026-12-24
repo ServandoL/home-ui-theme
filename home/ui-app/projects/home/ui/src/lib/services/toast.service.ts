@@ -1,5 +1,5 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, signal, Service } from '@angular/core';
 
 export interface ToastAction {
   label: string;
@@ -29,7 +29,7 @@ interface Timer {
   startedAt: number;
 }
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ToastService {
   private readonly announcer = inject(LiveAnnouncer);
   private readonly _toasts = signal<Toast[]>([]);

@@ -2,7 +2,6 @@ import { Component, input, output } from '@angular/core';
 
 @Component({
   selector: 'app-confirm-delete-actions',
-  standalone: true,
   templateUrl: 'confirm-delete-actions.component.html',
   // The message and buttons render straight into the host, so the host has
   // to be the flex row; a parent's flex/gap can't reach them.

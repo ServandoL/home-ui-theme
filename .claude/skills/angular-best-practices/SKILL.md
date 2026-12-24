@@ -39,8 +39,7 @@ A new export must be added to the entry point's `public-api.ts` (`src/`, `househ
 
 ## 2. Components
 
-- Standalone only; no NgModules. **Don't write `standalone: true`** (the default since v20). 11
-  older files still have it: leave them unless you're editing that file anyway.
+- Standalone only; no NgModules. **Don't write `standalone: true`** (the default since v20).
 - **Don't set `changeDetection`**: OnPush is the default in v22. Never use `ChangeDetectorRef`
   tricks; state is signals.
 - Inputs/outputs/queries: `input()`, `input.required()`, `output()`, `model()` for two-way,
@@ -50,11 +49,10 @@ A new export must be added to the entry point's `public-api.ts` (`src/`, `househ
   `@HostBinding` / `@HostListener`.
 - Templates: inline `template:` for small components, `templateUrl: 'x.component.html'` beside the
   file otherwise (both are common here). Styles: prefer none; Tailwind and `theme.css` classes
-  cover it. `season-background` still uses `styleUrls`; new code uses `styleUrl` or `styles`.
+  cover it. When a component needs its own CSS, use `styleUrl` or `styles`, not `styleUrls`.
 - Named exports, class names ending in `Component`/`Directive`, one per file
   (`kebab-name.component.ts`).
-- Selector prefix is **`app-`** (the directive is `input[appMoneyInput]`), even though
-  `angular.json` says `lib`. Consumers' templates use these names: never rename a selector
+- Selector prefix is **`app-`** (the directive is `input[appMoneyInput]`). Consumers' templates use these names: never rename a selector
   outside a major release.
 - Make DOM globals overridable for tests (`reloadPage`, `navigate`, `fetchFn` fields) rather than
   touching `location` directly in logic.
@@ -79,10 +77,9 @@ A new export must be added to the entry point's `public-api.ts` (`src/`, `househ
 ## 4. Services and DI
 
 - `inject()` only; no constructor parameters (none exist).
-- New root singletons: **`@Service()`** (v22; same as `@Injectable({ providedIn: 'root' })`). It
-  is already used in `navigation.service.ts` and `season-icon.service.ts`. Keep `@Injectable` in the
-  existing services unless you're changing that file, and where you need
-  `useClass`/`useValue`/non-root scopes.
+- Root singletons use **`@Service()`** (v22; same as `@Injectable({ providedIn: 'root' })`), as
+  every service here does. Use `@Injectable` only where you need `useClass`/`useValue` or a
+  non-root scope. Don't also list a `@Service` in a `providers` array or `provideX()`.
 - Config comes from an `InjectionToken` provided by a `provideX(config)` function, defaults
   applied there or at the read (`config.seasonal ?? true`). Shell slots use tokens
   (`SHELL_ACCOUNT_COMPONENT`) rather than imports between entry points.
@@ -151,7 +148,8 @@ WCAG AA and clean AXE checks; the apps are used on phones.
   `let nextId = 0` pattern), `aria-invalid` and `aria-describedby` for errors, `aria-required`.
 - Buttons get `type="button"` unless they submit; toggles report `aria-pressed` /
   `aria-expanded` (+ `aria-controls` only while the target exists).
-- Decorative icons get `aria-hidden="true"`; icon-only buttons get an `aria-label`.
+- `<ng-icon>` sets `aria-hidden="true"` on itself, so icons need nothing; an icon-only button
+  gets an `aria-label`.
 - Announcements go through CDK `LiveAnnouncer` (as `ToastService` does); don't add `aria-live`
   around toasts.
 - Honour `prefers-reduced-motion` with an `@media` rule, as `theme.css` and
@@ -191,7 +189,7 @@ WCAG AA and clean AXE checks; the apps are used on phones.
 - [ ] Signal inputs/outputs, `inject()`, `host: {}`, `@Service()` for new singletons
 - [ ] `@if`/`@for` with `track`; no `ngClass`/`CommonModule`
 - [ ] Colors only from `theme.css`; Tailwind classes valid in v3.4 and v4
-- [ ] 44 px targets, labels tied to inputs, `type="button"`, icons `aria-hidden`
+- [ ] 44 px targets, labels tied to inputs, `type="button"`, icon-only buttons labelled
 - [ ] Exported from `public-api.ts`; README section updated
 - [ ] Spec added or extended; `ng test @home/ui` and `pnpm build:lib` pass
 - [ ] Breaking for consumers? Then a major version (`feat!`), per `CLAUDE.md`

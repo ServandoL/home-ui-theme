@@ -3,7 +3,6 @@ import { NgIcon } from '@ng-icons/core';
 
 @Component({
   selector: 'app-empty-state',
-  standalone: true,
   imports: [NgIcon],
   templateUrl: 'empty-state.component.html',
 })

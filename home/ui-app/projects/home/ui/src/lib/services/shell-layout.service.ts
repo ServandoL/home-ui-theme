@@ -1,4 +1,4 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, inject, signal, Service } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRouteSnapshot, NavigationEnd, Route, Router } from '@angular/router';
 import { filter } from 'rxjs';
@@ -38,7 +38,7 @@ const NOTHING_SAVED: ShellSaved = { header: true, nav: true, sidenav: true, enab
  * over `shellCollapsed`. Parts start collapsed until the person expands them. Choices are saved
  * per app on this device.
  */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ShellLayoutService {
   private readonly router = inject(Router);
   private readonly config = inject(HOME_THEME_TOKEN, { optional: true });
@@ -130,7 +130,12 @@ export class ShellLayoutService {
 }
 
 function slug(name: string): string {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'app';
+  return (
+    name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'app'
+  );
 }
 
 function readSaved(key: string): ShellSaved {

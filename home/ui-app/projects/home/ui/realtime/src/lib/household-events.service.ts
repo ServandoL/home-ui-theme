@@ -1,4 +1,4 @@
-import { DestroyRef, effect, inject, Injectable, signal, untracked } from '@angular/core';
+import { DestroyRef, effect, inject, signal, untracked, Service } from '@angular/core';
 import { ApiErrorBody, HOUSEHOLD_HEADER, HouseholdContext } from '@home/ui/household';
 import { filter, Observable, Subject } from 'rxjs';
 import { CLIENT_ID } from './client-id';
@@ -37,7 +37,7 @@ const MAX_RETRY_MS = 30_000;
  *
  * The stream is read with `fetch`, not `EventSource`, because it has to send `X-Household-Id`.
  */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class HouseholdEvents {
   private readonly config = inject(REALTIME_CONFIG);
   private readonly context = inject(HouseholdContext);
@@ -138,7 +138,8 @@ export class HouseholdEvents {
         void this.context.forget();
         return;
       }
-      if (!response.ok || !response.body) throw new Error(`Event stream answered ${response.status}`);
+      if (!response.ok || !response.body)
+        throw new Error(`Event stream answered ${response.status}`);
 
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
@@ -204,6 +205,7 @@ async function isHouseholdRejection(response: Response): Promise<boolean> {
     return false;
   }
   return (
-    (response.status === 428 && code === 'HOUSEHOLD_REQUIRED') || (response.status === 403 && code === 'NOT_A_MEMBER')
+    (response.status === 428 && code === 'HOUSEHOLD_REQUIRED') ||
+    (response.status === 403 && code === 'NOT_A_MEMBER')
   );
 }

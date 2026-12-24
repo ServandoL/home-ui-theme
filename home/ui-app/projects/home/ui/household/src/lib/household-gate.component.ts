@@ -19,7 +19,6 @@ import { SessionService } from './session';
  */
 @Component({
   selector: 'app-household-gate',
-  standalone: true,
   imports: [NgTemplateOutlet, HouseholdPickerComponent],
   templateUrl: './household-gate.component.html',
 })

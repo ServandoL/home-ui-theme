@@ -25,7 +25,6 @@ import { SeasonalThemeService } from '../../seasonal/seasonal-theme.service';
 
 @Component({
   selector: 'app-shell',
-  standalone: true,
   imports: [
     RouterOutlet,
     ToastContainerComponent,

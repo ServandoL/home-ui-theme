@@ -1,7 +1,7 @@
 # home-ui-theme
 
 The `@home/ui` Angular library: the app shell, theme CSS, shared components, the household gate
-(`@home/ui/household`) and real-time updates (`@home/ui/realtime`) for the five home apps at
+(`@home/ui/household`) and real-time updates (`@home/ui/realtime`) for the six home apps at
 `home.ksl-apps.dev`. The stack lives in `~/WebstormProjects/home-server`; read its `README.md` for
 the full picture.
 - The APIs the library calls: household-api (`~/IdeaProjects/household-api-sb`: `/me`, feedback)
@@ -16,7 +16,7 @@ the full picture.
 ## Consumers
 
 Each pins a tarball in `package.json` (`file:…/home-ui-theme/home/ui-app/builds/home-ui-X.Y.Z.tgz`).
-All five use the shell, the theme and the household gate; all but home-server-ui also use
+All six use the shell, the theme and the household gate; all but home-server-ui also use
 `@home/ui/realtime`. A breaking change touches every one of them.
 
 | App repo (`~/WebstormProjects/`) | Package manager |
@@ -26,6 +26,7 @@ All five use the shell, the theme and the household gate; all but home-server-ui
 | `personal-recipe/personal-recipe` | pnpm |
 | `pet-qol` | pnpm |
 | `filet-crochet-grid` | pnpm |
+| `follow-ups` | pnpm |
 
 ## Releasing a change
 

@@ -7,7 +7,6 @@ import { HouseholdContext } from './household-context.service';
  */
 @Component({
   selector: 'app-household-badge',
-  standalone: true,
   templateUrl: './household-badge.component.html',
 })
 export class HouseholdBadgeComponent {

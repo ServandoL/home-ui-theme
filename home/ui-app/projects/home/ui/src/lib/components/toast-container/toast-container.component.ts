@@ -3,7 +3,6 @@ import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-toast-container',
-  standalone: true,
   templateUrl: 'toast-container.component.html',
 })
 export class ToastContainerComponent {

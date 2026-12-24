@@ -25,7 +25,7 @@ export class NavigationService {
   readonly routes = this._routes.asReadonly();
   readonly mainRoutes = computed(() => this._routes().slice(0, MAIN_ROUTE_COUNT));
   readonly additionalRoutes = computed(() => this._routes().slice(MAIN_ROUTE_COUNT));
-  readonly navExpandtype = this._navExpandType.asReadonly();
+  readonly navExpandType = this._navExpandType.asReadonly();
   readonly showSideMenu = computed(
     () => this._navExpandType() === 'sidenav' && this.additionalRoutes().length > 0,
   );
@@ -88,10 +88,11 @@ export class NavigationService {
   }
 
   toggleMenu() {
-    this._isMenuOpen.update(curr => !curr);
+    this._isMenuOpen.update((open) => !open);
   }
 
   toggleSidenav() {
-    this.overlayRef.hasAttached() ? this.closeSidenav() : this.openSidenav();
+    if (this.overlayRef.hasAttached()) this.closeSidenav();
+    else this.openSidenav();
   }
 }

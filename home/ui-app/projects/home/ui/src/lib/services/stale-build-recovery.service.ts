@@ -1,5 +1,5 @@
 import { DOCUMENT, Location } from '@angular/common';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { NavigationError, Router } from '@angular/router';
 import { filter } from 'rxjs';
 
@@ -30,7 +30,7 @@ const RETRY_WINDOW_MS = 60_000;
  *
  * `provideHomeTheme()` starts it; apps don't need to do anything.
  */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class StaleBuildRecovery {
   private readonly router = inject(Router, { optional: true });
   private readonly location = inject(Location, { optional: true });
@@ -52,7 +52,10 @@ export class StaleBuildRecovery {
 
     const last = readLastReload();
     if (last && last.url === target && Date.now() - last.at < RETRY_WINDOW_MS) {
-      console.error(`@home/ui: ${target} still fails to load after a reload; not reloading again.`, event.error);
+      console.error(
+        `@home/ui: ${target} still fails to load after a reload; not reloading again.`,
+        event.error,
+      );
       return false;
     }
     writeLastReload({ url: target, at: Date.now() });
@@ -87,7 +90,8 @@ function readLastReload(): LastReload | null {
 
 function writeLastReload(value: LastReload): void {
   try {
-    if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+    if (typeof sessionStorage !== 'undefined')
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(value));
   } catch {
     // Without storage the guard can't remember, but one reload is still better than nothing.
   }

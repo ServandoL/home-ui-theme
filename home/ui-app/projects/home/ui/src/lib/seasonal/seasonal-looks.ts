@@ -4,8 +4,8 @@
  * file holds the dates, the words and the decorations.
  */
 
-import { Season } from '../services/season-icon.service';
-
+/** The four seasons, from the equinoxes and solstices (Mar 20, Jun 21, Sep 22, Dec 21). */
+export type Season = 'fall' | 'winter' | 'spring' | 'summer';
 
 export type Holiday =
   | 'newyear'
