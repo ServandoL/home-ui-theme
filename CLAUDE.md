@@ -4,6 +4,9 @@ The `@home/ui` Angular library: the app shell, theme CSS, shared components, the
 (`@home/ui/household`) and real-time updates (`@home/ui/realtime`) for the five home apps at
 `home.ksl-apps.dev`. The stack lives in `~/WebstormProjects/home-server`; read its `README.md` for
 the full picture.
+- The APIs the library calls: household-api (`~/IdeaProjects/household-api-sb`: `/me`, feedback)
+  and each app's API through `home-household-spring` (`~/IdeaProjects/home-household-spring`:
+  `X-Household-Id`, the events stream).
 
 - Workspace: `home/ui-app` (run every command there). Library source: `projects/home/ui/`. The demo
   app in `src/` reads the built library from `dist/home/ui`, so build the library first.
